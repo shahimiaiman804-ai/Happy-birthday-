@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Story</title>
+  <style>
+    body,html{
+      margin:0;
+      padding:0;
+      width:100%;
+      height:100%;
+      overflow:hidden;
+      font-family:'Poppins',sans-serif;
+    }
+    body{
+      background:linear-gradient(160deg,#ff9a9e,#fad0c4,#fbc2eb,#a6c1ee);
+      background-size:600% 600%;
+      animation:bg 18s ease infinite;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex-direction:column;
+      text-align:center;
+    }
+    @keyframes bg{
+      0%{background-position:0% 50%}
+      50%{background-position:100% 50%}
+      100%{background-position:0% 50%}
+    }
+    h1,h2,p{
+      color:#fff;
+      margin:0;
+      opacity:0;
+      animation-fill-mode:forwards;
+    }
+    h1{
+      font-size:72px;
+      text-shadow:0 4px 10px rgba(0,0,0,0.3);
+      animation:fadeUp 1.5s ease forwards;
+    }
+    h2{
+      font-size:42px;
+      margin:20px 0;
+      animation:fadeUp 1.5s ease forwards;
+      animation-delay:1s;
+    }
+    p{
+      max-width:800px;
+      font-size:28px;
+      line-height:1.5;
+      margin:0 20px;
+      animation:fadeUp 2s ease forwards;
+      animation-delay:2s;
+    }
+    @keyframes fadeUp{
+      from{opacity:0;transform:translateY(50px);}
+      to{opacity:1;transform:translateY(0);}
+    }
+    .confetti{
+      position:absolute;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
+      pointer-events:none;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎉 Happy Birthday 🎉</h1>
+  <h2 id="name">Bestie LDR 💌</h2>
+  <p>Walaupun kita jauh & belum pernah berjumpa,<br>
+     aku doakan hari lahirmu penuh kebahagiaan,<br>
+     kejutan manis & rezeki berlipat ganda.<br>
+     Semoga persahabatan kita makin erat walau jarak memisahkan. ❤️</p>
+  <canvas class="confetti"></canvas>
+  <script>
+    const canvas=document.querySelector('.confetti');
+    const ctx=canvas.getContext('2d');
+    let W=canvas.width=window.innerWidth,
+        H=canvas.height=window.innerHeight;
+    window.addEventListener('resize',()=>{
+      W=canvas.width=innerWidth;
+      H=canvas.height=innerHeight;
+    });
+    const colors=['#ff7aa2','#ffd54a','#60a5fa','#34d399','#f97316','#a78bfa'];
+    function rand(min,max){return Math.random()*(max-min)+min;}
+    class Confetti{
+      constructor(){
+        this.x=rand(0,W);
+        this.y=rand(-H,0);
+        this.size=rand(8,14);
+        this.color=colors[Math.floor(rand(0,colors.length))];
+        this.vx=rand(-1,1);
+        this.vy=rand(2,5);
+      }
+      update(){
+        this.x+=this.vx; this.y+=this.vy;
+        if(this.y>H){this.y=rand(-20,-5);this.x=rand(0,W);}
+      }
+      draw(){
+        ctx.fillStyle=this.color;
+        ctx.fillRect(this.x,this.y,this.size,this.size*0.6);
+      }
+    }
+    let pieces=Array.from({length:180},()=>new Confetti());
+    function loop(){
+      ctx.clearRect(0,0,W,H);
+      pieces.forEach(p=>{p.update();p.draw();});
+      requestAnimationFrame(loop);
+    }
+    loop();
+  </script>
+</body>
+</html>
